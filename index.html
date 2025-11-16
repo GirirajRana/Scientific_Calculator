@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Scientific Calculator — Advanced</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Scientific Calculator</h1>
+      <div class="controls">
+        <button id="themeToggle" title="Toggle theme">🌗</button>
+        <button id="clearHistory" title="Clear history">🗑️</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="calculator">
+        <div class="display-wrap">
+          <input id="display" type="text" placeholder="0" readonly />
+          <div class="small-display" id="smallDisplay"></div>
+        </div>
+
+        <div class="grid">
+
+          <!-- Row: functions -->
+          <button class="fn" onclick="pressFunc('pi')">π</button>
+          <button class="fn" onclick="pressFunc('e')">e</button>
+          <button class="fn" onclick="pressFunc('sin')">sin</button>
+          <button class="fn" onclick="pressFunc('cos')">cos</button>
+          <button class="fn" onclick="pressFunc('tan')">tan</button>
+
+          <button class="fn" onclick="pressFunc('asin')">asin</button>
+          <button class="fn" onclick="pressFunc('acos')">acos</button>
+          <button class="fn" onclick="pressFunc('atan')">atan</button>
+          <button class="op" onclick="press('(')">(</button>
+          <button class="op" onclick="press(')')">)</button>
+
+          <!-- Row: digits & ops -->
+          <button onclick="press('7')">7</button>
+          <button onclick="press('8')">8</button>
+          <button onclick="press('9')">9</button>
+          <button class="op" onclick="press('/')">÷</button>
+          <button class="op" onclick="press('^')">^</button>
+
+          <button onclick="press('4')">4</button>
+          <button onclick="press('5')">5</button>
+          <button onclick="press('6')">6</button>
+          <button class="op" onclick="press('*')">×</button>
+          <button class="fn" onclick="pressFunc('sqrt')">√</button>
+
+          <button onclick="press('1')">1</button>
+          <button onclick="press('2')">2</button>
+          <button onclick="press('3')">3</button>
+          <button class="op" onclick="press('-')">−</button>
+          <button class="fn" onclick="pressFunc('ln')">ln</button>
+
+          <button onclick="press('0')">0</button>
+          <button onclick="press('.')">.</button>
+          <button class="equal" onclick="calculate()">=</button>
+          <button class="op" onclick="press('+')">+</button>
+          <button class="fn" onclick="pressFunc('log10')">log</button>
+
+          <!-- Row: misc -->
+          <button class="aux" onclick="toggleSign()">+ / -</button>
+          <button class="aux" onclick="percent()">%</button>
+          <button class="aux" onclick="factorial()">n!</button>
+          <button class="aux" onclick="clearOne()">⌫</button>
+          <button class="aux" onclick="clearAll()">C</button>
+
+          <!-- Memory -->
+          <div class="memory">
+            <button onclick="memoryAdd()">M+</button>
+            <button onclick="memorySub()">M-</button>
+            <button onclick="memoryRecall()">MR</button>
+            <div id="memDisplay">M: 0</div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="side">
+        <h2>History</h2>
+        <ul id="history"></ul>
+      </aside>
+    </main>
+
+    <footer>Parser: Shunting-yard → Postfix evaluator • No eval() • Keyboard ready</footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
